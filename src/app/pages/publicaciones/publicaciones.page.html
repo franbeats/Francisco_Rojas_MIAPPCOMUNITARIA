@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis Publicaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="avisos.length > 0; else noAvisos">
+    <app-aviso-card *ngFor="let aviso of avisos" [aviso]="aviso" (delete)="openConfirmDeleteModal($event)"></app-aviso-card>
+  </ion-list>
+
+  <ng-template #noAvisos>
+    <ion-item class="ion-text-center ion-padding">
+      <ion-label>No hay publicaciones aún. ¡Crea una!</ion-label>
+    </ion-item>
+  </ng-template>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="goToCreateAviso()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+

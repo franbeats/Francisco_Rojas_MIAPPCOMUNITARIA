@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Editar Aviso' : 'Nuevo Aviso' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="saveAviso()">
+    <ion-item>
+      <ion-input label="Título" labelPlacement="stacked" [(ngModel)]="aviso.titulo" name="titulo" required minlength="5"></ion-input>
+      <!-- Aquí se pueden añadir mensajes de validación -->
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea label="Descripción" labelPlacement="stacked" [(ngModel)]="aviso.descripcion" name="descripcion" required minlength="20"></ion-textarea>
+      <!-- Aquí se pueden añadir mensajes de validación -->
+    </ion-item>
+
+    <ion-item>
+      <ion-button expand="block" (click)="takePicture()">
+        <ion-icon name="camera" slot="start"></ion-icon>
+        Capturar Foto
+      </ion-button>
+    </ion-item>
+
+    <div *ngIf="aviso.foto" class="ion-padding-top ion-text-center">
+      <ion-img [src]="aviso.foto" style="max-height: 200px; width: auto; display: inline-block;"></ion-img>
+      <p>Fecha: {{ aviso.fecha | date:'dd/MM/yyyy' }}</p>
+    </div>
+
+    <ion-button expand="block" type="submit" class="ion-padding-top">Guardar</ion-button>
+  </form>
+</ion-content>
+

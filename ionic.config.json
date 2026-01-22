@@ -1,0 +1,7 @@
+{
+  "name": "Francisco_Rojas_MiAppComunitaria",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
